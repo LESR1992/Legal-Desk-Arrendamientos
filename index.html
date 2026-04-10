@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal Desk · Arrendamientos</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0c0d10;color:#e8e6e0;font-family:'DM Sans',sans-serif;min-height:100vh}
+:root{--bg:#0c0d10;--surf:#13141a;--card:#181921;--b:rgba(255,255,255,0.07);--b2:rgba(255,255,255,0.13);--gold:#c9a84c;--goldbg:rgba(201,168,76,0.09);--red:#d95c5c;--redbg:rgba(217,92,92,0.09);--amb:#d4922a;--ambbg:rgba(212,146,42,0.09);--grn:#4aab74;--grnbg:rgba(74,171,116,0.09);--blu:#5b8ef0;--blubg:rgba(91,142,240,0.09);--pur:#9b7de8;--purbg:rgba(155,125,232,0.09);--tx:#e8e6e0;--tx2:#7e7d7a;--tx3:#45443f}
+.hdr{background:var(--surf);border-bottom:.5px solid var(--b);padding:1rem 1.75rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.hdr-l{display:flex;align-items:center;gap:12px}
+.hdr-ico{width:34px;height:34px;border:.5px solid var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:15px;color:var(--gold);background:var(--goldbg);flex-shrink:0}
+.hdr-txt h1{font-family:'Playfair Display',serif;font-size:16px;font-weight:500;color:var(--tx)}
+.hdr-txt p{font-size:10px;color:var(--tx2);font-family:'IBM Plex Mono',monospace;margin-top:2px}
+.hdr-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hdr-tag{font-size:10px;font-family:'IBM Plex Mono',monospace;padding:3px 10px;border-radius:100px;border:.5px solid rgba(74,171,116,0.35);color:var(--grn);background:var(--grnbg)}
+.hdr-tag2{font-size:10px;font-family:'IBM Plex Mono',monospace;padding:3px 10px;border-radius:100px;border:.5px solid var(--b2);color:var(--tx2);background:var(--card)}
+.main{padding:1.4rem 1.75rem;max-width:860px;margin:0 auto}
+.lbl{font-size:10px;font-family:'IBM Plex Mono',monospace;color:var(--tx3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+textarea,input,select{font-family:'DM Sans',sans-serif;font-size:13px;padding:8px 12px;border-radius:9px;border:.5px solid var(--b2);background:var(--card);color:var(--tx);outline:none;width:100%;transition:border-color .2s;appearance:none}
+textarea{resize:vertical;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.7}
+textarea:focus,input:focus,select:focus{border-color:var(--gold)}
+textarea::placeholder,input::placeholder{color:var(--tx3)}
+select option{background:#181921}
+.mb{margin-bottom:11px}
+.stitle{font-family:'Playfair Display',serif;font-size:12px;color:var(--gold);margin:1rem 0 9px;display:flex;align-items:center;gap:8px}
+.stitle::after{content:'';flex:1;height:.5px;background:var(--b)}
+.mode-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:1.25rem}
+.mode-btn{padding:10px 6px;border-radius:10px;border:.5px solid var(--b);background:var(--surf);color:var(--tx2);font-size:11px;font-family:'IBM Plex Mono',monospace;cursor:pointer;text-align:center;transition:all .15s;line-height:1.5}
+.mode-btn .mico{font-size:15px;display:block;margin-bottom:3px}
+.mode-btn:hover:not(.on){border-color:var(--b2);color:var(--tx)}
+.mode-btn.on{border-color:var(--gold);background:var(--goldbg);color:var(--gold)}
+.sec{display:none}.sec.on{display:block}
+.drop-zone{border:1.5px dashed var(--b2);border-radius:11px;padding:1.75rem 1.25rem;text-align:center;cursor:pointer;transition:all .2s;background:var(--card);margin-bottom:10px}
+.drop-zone:hover,.drop-zone.over{border-color:var(--gold);background:var(--goldbg)}
+.drop-zone p{font-size:13px;color:var(--tx2)}.drop-zone .sub{font-size:11px;font-family:'IBM Plex Mono',monospace;color:var(--tx3);margin-top:3px}
+.file-chip{display:flex;align-items:center;gap:8px;background:var(--goldbg);border:.5px solid rgba(201,168,76,0.25);border-radius:8px;padding:7px 12px;font-size:12px;font-family:'IBM Plex Mono',monospace;color:var(--gold);margin-bottom:10px}
+.file-chip button{margin-left:auto;background:none;border:none;color:var(--tx3);cursor:pointer;font-size:13px;padding:0}
+.file-chip button:hover{color:var(--red)}
+.info-box{border-radius:9px;padding:10px 13px;font-size:12px;font-family:'IBM Plex Mono',monospace;margin-bottom:1rem;line-height:1.6}
+.ib-blu{background:var(--blubg);border:.5px solid rgba(91,142,240,0.2);color:var(--blu)}
+.ib-pur{background:var(--purbg);border:.5px solid rgba(155,125,232,0.2);color:var(--pur)}
+.ib-amb{background:var(--ambbg);border:.5px solid rgba(212,146,42,0.2);color:var(--amb)}
+.ib-grn{background:var(--grnbg);border:.5px solid rgba(74,171,116,0.2);color:var(--grn)}
+.btn-main{width:100%;padding:12px;border-radius:10px;border:.5px solid var(--gold);background:var(--goldbg);color:var(--gold);font-family:'Playfair Display',serif;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;margin-top:1.1rem}
+.btn-main:hover:not(:disabled){background:var(--gold);color:#0c0d10}
+.btn-main:disabled{opacity:.4;cursor:not-allowed}
+.spin-wrap{text-align:center;padding:3rem 2rem;display:none}.spin-wrap.on{display:block}
+.spinner{width:32px;height:32px;border:1.5px solid var(--b2);border-top-color:var(--gold);border-radius:50%;animation:spin .85s linear infinite;margin:0 auto 1rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin-wrap p{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--tx2)}
+.dots span{animation:blink 1.4s infinite}.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:0}40%{opacity:1}}
+.result{display:none}.result.on{display:block}
+.score-bar{background:var(--surf);border:.5px solid var(--b);border-radius:13px;padding:1.1rem 1.4rem;margin-bottom:1rem;display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+.score-ring{width:70px;height:70px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;border:2px solid;font-family:'Playfair Display',serif}
+.sn{font-size:24px;font-weight:600;line-height:1}.sl{font-size:8px;font-family:'IBM Plex Mono',monospace;opacity:.5;margin-top:1px}
+.score-meta h2{font-family:'Playfair Display',serif;font-size:16px;font-weight:500;color:var(--tx);margin-bottom:4px}
+.score-meta p{font-size:12px;color:var(--tx2);line-height:1.65}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.tag{font-size:10px;font-family:'IBM Plex Mono',monospace;padding:2px 8px;border-radius:100px;border:.5px solid}
+.t-r{color:var(--red);border-color:rgba(217,92,92,.3);background:var(--redbg)}
+.t-a{color:var(--amb);border-color:rgba(212,146,42,.3);background:var(--ambbg)}
+.t-g{color:var(--grn);border-color:rgba(74,171,116,.3);background:var(--grnbg)}
+.t-o{color:var(--gold);border-color:rgba(201,168,76,.3);background:var(--goldbg)}
+.t-b{color:var(--blu);border-color:rgba(91,142,240,.3);background:var(--blubg)}
+.clauses{display:flex;flex-direction:column;gap:7px;margin-bottom:1rem}
+.clause{background:var(--card);border:.5px solid var(--b);border-radius:10px;overflow:hidden}
+.clause:hover{border-color:var(--b2)}
+.clause-hd{padding:10px 13px;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+.clause-ico{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.clause-t{font-size:12px;font-weight:500;color:var(--tx);flex:1}
+.clause-bd{padding:0 13px 12px 45px;font-size:12px;color:var(--tx2);line-height:1.75;display:none}
+.clause-bd.on{display:block}
+.clause-bd strong{color:var(--tx);font-weight:500}
+.chev{font-size:9px;color:var(--tx3);transition:transform .2s;margin-left:3px}
+.box{border-radius:7px;padding:8px 11px;margin-top:7px;font-size:12px;line-height:1.65}
+.box-r{background:var(--redbg);border:.5px solid rgba(217,92,92,.2);color:var(--red)}
+.box-o{background:var(--goldbg);border:.5px solid rgba(201,168,76,.2);color:var(--gold)}
+.negoc-sec{background:var(--surf);border:.5px solid var(--b);border-radius:13px;padding:1.1rem 1.4rem;margin-bottom:1rem}
+.negoc-sec h3{font-family:'Playfair Display',serif;font-size:14px;color:var(--tx);margin-bottom:10px}
+.negoc-item{display:flex;gap:9px;padding:9px 0;border-bottom:.5px solid var(--b)}
+.negoc-item:last-child{border-bottom:none}
+.negoc-n{width:20px;height:20px;border-radius:50%;background:var(--goldbg);border:.5px solid rgba(201,168,76,.3);color:var(--gold);font-size:10px;font-family:'IBM Plex Mono',monospace;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.negoc-body p{font-size:12px;color:var(--tx2);line-height:1.65}
+.negoc-body strong{color:var(--tx);font-size:12px;font-weight:500;display:block;margin-bottom:2px}
+.prop{background:var(--goldbg);border:.5px solid rgba(201,168,76,.15);border-radius:6px;padding:7px 10px;margin-top:5px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--gold);line-height:1.6}
+.resumen-sec{background:var(--surf);border:.5px solid var(--b);border-radius:13px;padding:1.1rem 1.4rem;margin-bottom:1rem}
+.resumen-sec h3{font-family:'Playfair Display',serif;font-size:14px;color:var(--tx);margin-bottom:8px}
+.resumen-sec p{font-size:12px;color:var(--tx2);line-height:1.8}
+.doc-out{background:var(--card);border:.5px solid var(--b2);border-radius:13px;padding:1.25rem 1.4rem;margin-bottom:1rem;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.85;color:var(--tx2);white-space:pre-wrap;word-break:break-word;max-height:500px;overflow-y:auto}
+.lev-comment{color:var(--gold);background:var(--goldbg);border-radius:4px;padding:1px 4px}
+.strike{text-decoration:line-through;color:var(--red);opacity:.75}
+.ins{color:var(--grn)}
+.sum-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem}
+.sum-chip{font-size:11px;font-family:'IBM Plex Mono',monospace;padding:4px 11px;border-radius:100px;border:.5px solid}
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.comp-col{background:var(--surf);border:.5px solid var(--b);border-radius:11px;overflow:hidden}
+.comp-col-hdr{padding:9px 13px;border-bottom:.5px solid var(--b);font-size:11px;font-family:'IBM Plex Mono',monospace;color:var(--tx2);display:flex;align-items:center;gap:6px}
+.cdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.comp-items{padding:10px 13px}
+.comp-delta{background:var(--card);border:.5px solid var(--b);border-radius:11px;padding:1rem 1.25rem;margin-bottom:1rem}
+.comp-delta h3{font-family:'Playfair Display',serif;font-size:14px;color:var(--tx);margin-bottom:10px}
+.delta-item{display:flex;gap:9px;padding:8px 0;border-bottom:.5px solid var(--b);font-size:12px}
+.delta-item:last-child{border-bottom:none}
+.delta-ico{font-size:14px;flex-shrink:0;width:20px;text-align:center}
+.delta-body{color:var(--tx2);line-height:1.6;flex:1}
+.delta-body strong{color:var(--tx);font-weight:500}
+.action-bar{display:flex;gap:7px;margin-top:1rem;flex-wrap:wrap}
+.btn-sec{flex:1;padding:8px 12px;border-radius:8px;border:.5px solid var(--b2);background:transparent;color:var(--tx2);font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;transition:all .15s;min-width:110px}
+.btn-sec:hover{border-color:var(--gold);color:var(--gold)}
+.btn-copy{flex:1;padding:8px 12px;border-radius:8px;border:.5px solid rgba(74,171,116,.3);background:var(--grnbg);color:var(--grn);font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;transition:all .15s;min-width:110px}
+.btn-copy:hover{background:var(--grn);color:#0c0d10}
+.prog{margin-bottom:11px}
+.prog-bar-wrap{height:3px;background:var(--b);border-radius:2px;overflow:hidden;margin-top:5px}
+.prog-bar-fill{height:100%;border-radius:2px;background:var(--gold);transition:width .4s}
+.how-to{background:var(--card);border:.5px solid var(--b);border-radius:13px;padding:1.25rem 1.5rem;margin-bottom:1.25rem}
+.how-to h3{font-family:'Playfair Display',serif;font-size:13px;color:var(--gold);margin-bottom:12px}
+.how-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.how-step{text-align:center}
+.how-step .hs-n{font-size:10px;font-family:'IBM Plex Mono',monospace;color:var(--tx3);margin-bottom:4px}
+.how-step .hs-ico{font-size:18px;display:block;margin-bottom:4px}
+.how-step .hs-t{font-size:11px;color:var(--tx2);line-height:1.5}
+@media(max-width:580px){.main{padding:1rem 1.1rem}.mode-bar{grid-template-columns:1fr 1fr}.comp-grid{grid-template-columns:1fr}.hdr{padding:.9rem 1.1rem}.how-steps{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-l">
+    <div class="hdr-ico">§</div>
+    <div class="hdr-txt">
+      <h1>Legal Desk · Arrendamientos</h1>
+      <p>// Revisión jurídica estratégica · Pro arrendatario · Holding corporativo</p>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <div class="hdr-tag">▲ Pro arrendatario</div>
+    <div class="hdr-tag2">Jco. Corporativo</div>
+  </div>
+</div>
+<div class="main">
+  <div id="inputSec">
+    <div class="how-to">
+      <h3>¿Cómo usar esta herramienta?</h3>
+      <div class="how-steps">
+        <div class="how-step"><span class="hs-n">01</span><span class="hs-ico">📄</span><div class="hs-t">Pega el texto o sube el PDF del contrato</div></div>
+        <div class="how-step"><span class="hs-n">02</span><span class="hs-ico">⚙</span><div class="hs-t">Elige el tipo de análisis</div></div>
+        <div class="how-step"><span class="hs-n">03</span><span class="hs-ico">⚖</span><div class="hs-t">Revisa dictamen, alertas y recomendaciones</div></div>
+        <div class="how-step"><span class="hs-n">04</span><span class="hs-ico">📋</span><div class="hs-t">Copia el resultado a tu expediente</div></div>
+      </div>
+    </div>
+    <div class="mode-bar">
+      <button class="mode-btn on" onclick="setMode('analisis')" id="mb-analisis"><span class="mico">⚖</span>Análisis</button>
+      <button class="mode-btn" onclick="setMode('markup')" id="mb-markup"><span class="mico">✍</span>Markup</button>
+      <button class="mode-btn" onclick="setMode('redline')" id="mb-redline"><span class="mico">🔴</span>Redline</button>
+      <button class="mode-btn" onclick="setMode('comparar')" id="mb-comparar"><span class="mico">⇄</span>Comparativa</button>
+    </div>
+    <div id="sec-analisis" class="sec on">
+      <div class="info-box ib-blu">Revisión estratégica completa: 17+ cláusulas críticas, semáforo de riesgo, puntos de negociación y dictamen jurídico. Siempre desde la perspectiva del arrendatario.</div>
+      <div class="mb"><div class="lbl">Texto del contrato</div>
+        <textarea id="aTxt" style="min-height:190px" placeholder="Pega aquí el contrato de arrendamiento o los fragmentos que necesitas revisar..."></textarea>
+      </div>
+      <div class="mb"><div class="lbl">O sube el PDF del contrato</div>
+        <div class="drop-zone" onclick="triggerPDF('a')" ondrop="onDrop(event,'a')" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)">
+          <p>Arrastra el PDF aquí o haz clic para seleccionar</p><p class="sub">Solo PDF · máx 20 MB</p>
+        </div>
+        <input type="file" id="pdfA" accept=".pdf" style="display:none" onchange="onFileSelect(event,'a')">
+        <div id="chipA" style="display:none" class="file-chip"><span>📄</span><span id="nameA"></span><button onclick="clearPDF('a')">✕</button></div>
+        <div id="progA" class="prog" style="display:none"><div class="lbl">Extrayendo texto del PDF<span class="dots"><span>.</span><span>.</span><span>.</span></span></div><div class="prog-bar-wrap"><div class="prog-bar-fill" id="fillA" style="width:0%"></div></div></div>
+      </div>
+      <div class="mb"><div class="lbl">Contexto adicional (opcional)</div><input id="aCtx" placeholder="Ej: Oficinas Polanco 450m², negociación activa, arrendador exige fiador"></div>
+    </div>
+    <div id="sec-markup" class="sec">
+      <div class="info-box ib-pur">Se insertan comentarios jurídicos formales [COM: ...] directamente en el texto, señalando riesgos, lagunas y lenguaje desfavorable para el arrendatario. Listo para circular internamente.</div>
+      <div class="mb"><div class="lbl">Instrucciones específicas (opcional)</div>
+        <input id="mInstr" placeholder="Ej: Enfócate en terminación anticipada y depósito en garantía">
+      </div>
+      <div class="mb"><div class="lbl">Texto del contrato</div>
+        <textarea id="mTxt" style="min-height:190px" placeholder="Pega el contrato completo para marcarlo con comentarios..."></textarea>
+      </div>
+      <div class="mb"><div class="lbl">O sube el PDF</div>
+        <div class="drop-zone" onclick="triggerPDF('m')" ondrop="onDrop(event,'m')" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)">
+          <p>Arrastra el PDF aquí o haz clic</p><p class="sub">Solo PDF · máx 20 MB</p>
+        </div>
+        <input type="file" id="pdfM" accept=".pdf" style="display:none" onchange="onFileSelect(event,'m')">
+        <div id="chipM" style="display:none" class="file-chip"><span>📄</span><span id="nameM"></span><button onclick="clearPDF('m')">✕</button></div>
+        <div id="progM" class="prog" style="display:none"><div class="lbl">Extrayendo PDF<span class="dots"><span>.</span><span>.</span><span>.</span></span></div><div class="prog-bar-wrap"><div class="prog-bar-fill" id="fillM" style="width:0%"></div></div></div>
+      </div>
+    </div>
+    <div id="sec-redline" class="sec">
+      <div class="info-box ib-amb">Se genera un redline jurídico formal: texto marcado para eliminar y propuesta de redacción alternativa. Listo para enviar al abogado del arrendador.</div>
+      <div class="mb"><div class="lbl">Instrucciones de alcance (opcional)</div>
+        <input id="rInstr" placeholder="Ej: Solo cláusulas de pago, garantía y terminación anticipada">
+      </div>
+      <div class="mb"><div class="lbl">Texto del contrato</div>
+        <textarea id="rTxt" style="min-height:190px" placeholder="Pega el contrato para generar el redline..."></textarea>
+      </div>
+      <div class="mb"><div class="lbl">O sube el PDF</div>
+        <div class="drop-zone" onclick="triggerPDF('r')" ondrop="onDrop(event,'r')" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)">
+          <p>Arrastra el PDF aquí o haz clic</p><p class="sub">Solo PDF · máx 20 MB</p>
+        </div>
+        <input type="file" id="pdfR" accept=".pdf" style="display:none" onchange="onFileSelect(event,'r')">
+        <div id="chipR" style="display:none" class="file-chip"><span>📄</span><span id="nameR"></span><button onclick="clearPDF('r')">✕</button></div>
+        <div id="progR" class="prog" style="display:none"><div class="lbl">Extrayendo PDF<span class="dots"><span>.</span><span>.</span><span>.</span></span></div><div class="prog-bar-wrap"><div class="prog-bar-fill" id="fillR" style="width:0%"></div></div></div>
+      </div>
+    </div>
+    <div id="sec-comparar" class="sec">
+      <div class="info-box ib-grn">Compara dos versiones del mismo contrato: qué cambió, si mejora o empeora la posición del arrendatario, y qué sigue pendiente de resolver.</div>
+      <div class="stitle">Versión 1 — Original</div>
+      <div class="mb"><div class="lbl">Texto V1</div>
+        <textarea id="v1Txt" style="min-height:130px" placeholder="Pega la primera versión..."></textarea>
+      </div>
+      <div class="mb"><div class="lbl">O sube PDF V1</div>
+        <div class="drop-zone" onclick="triggerPDF('v1')" ondrop="onDrop(event,'v1')" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)">
+          <p>Arrastra el PDF V1 o haz clic</p><p class="sub">Solo PDF · máx 20 MB</p>
+        </div>
+        <input type="file" id="pdfV1" accept=".pdf" style="display:none" onchange="onFileSelect(event,'v1')">
+        <div id="chipV1" style="display:none" class="file-chip"><span>📄</span><span id="nameV1"></span><button onclick="clearPDF('v1')">✕</button></div>
+        <div id="progV1" class="prog" style="display:none"><div class="lbl">Extrayendo PDF V1<span class="dots"><span>.</span><span>.</span><span>.</span></span></div><div class="prog-bar-wrap"><div class="prog-bar-fill" id="fillV1" style="width:0%"></div></div></div>
+      </div>
+      <div class="stitle">Versión 2 — Revisada</div>
+      <div class="mb"><div class="lbl">Texto V2</div>
+        <textarea id="v2Txt" style="min-height:130px" placeholder="Pega la segunda versión..."></textarea>
+      </div>
+      <div class="mb"><div class="lbl">O sube PDF V2</div>
+        <div class="drop-zone" onclick="triggerPDF('v2')" ondrop="onDrop(event,'v2')" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)">
+          <p>Arrastra el PDF V2 o haz clic</p><p class="sub">Solo PDF · máx 20 MB</p>
+        </div>
+        <input type="file" id="pdfV2" accept=".pdf" style="display:none" onchange="onFileSelect(event,'v2')">
+        <div id="chipV2" style="display:none" class="file-chip"><span>📄</span><span id="nameV2"></span><button onclick="clearPDF('v2')">✕</button></div>
+        <div id="progV2" class="prog" style="display:none"><div class="lbl">Extrayendo PDF V2<span class="dots"><span>.</span><span>.</span><span>.</span></span></div><div class="prog-bar-wrap"><div class="prog-bar-fill" id="fillV2" style="width:0%"></div></div></div>
+      </div>
+      <div class="mb"><div class="lbl">Contexto (opcional)</div><input id="cCtx" placeholder="Ej: V2 enviada por arrendador tras comentarios del 10 abr"></div>
+    </div>
+    <button class="btn-main" id="btnRun" onclick="ejecutar()">Iniciar revisión</button>
+  </div>
+  <div class="spin-wrap" id="loadSec">
+    <div class="spinner"></div>
+    <p id="loadMsg">Iniciando revisión<span class="dots"><span>.</span><span>.</span><span>.</span></span></p>
+  </div>
+  <div class="result" id="resSec"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const pdfjsLib=window['pdfjs-dist/build/pdf'];
+if(pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+let mode='analisis',pdfTexts={a:'',m:'',r:'',v1:'',v2:''},lastData=null;
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function setMode(m){mode=m;['analisis','markup','redline','comparar'].forEach(id=>{document.getElementById('mb-'+id).classList.toggle('on',id===m);document.getElementById('sec-'+id).classList.toggle('on',id===m)});const lbs={analisis:'Iniciar revisión estratégica',markup:'Generar markup con comentarios',redline:'Generar redline jurídico',comparar:'Comparar versiones'};document.getElementById('btnRun').textContent=lbs[m]}
+function triggerPDF(id){document.getElementById('pdf'+cap(id)).click()}
+function onDragOver(e){e.preventDefault();e.currentTarget.classList.add('over')}
+function onDragLeave(e){e.currentTarget.classList.remove('over')}
+function onDrop(e,id){e.preventDefault();e.currentTarget.classList.remove('over');const f=e.dataTransfer.files[0];if(f)processPDF(f,id)}
+function onFileSelect(e,id){const f=e.target.files[0];if(f)processPDF(f,id)}
+function clearPDF(id){pdfTexts[id]='';document.getElementById('chip'+cap(id)).style.display='none';document.getElementById('pdf'+cap(id)).value=''}
+async function processPDF(file,id){
+  if(!pdfjsLib){alert('PDF.js no disponible.');return}
+  document.getElementById('name'+cap(id)).textContent=file.name;
+  document.getElementById('chip'+cap(id)).style.display='none';
+  document.getElementById('prog'+cap(id)).style.display='block';
+  const fill=document.getElementById('fill'+cap(id));fill.style.width='10%';
+  try{
+    const ab=await file.arrayBuffer();fill.style.width='30%';
+    const pdf=await pdfjsLib.getDocument({data:ab}).promise;fill.style.width='50%';
+    let txt='';
+    for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();txt+=tc.items.map(s=>s.str).join(' ')+'\n';fill.style.width=(50+(i/pdf.numPages*45))+'%'}
+    pdfTexts[id]=txt.trim();fill.style.width='100%';
+    setTimeout(()=>{document.getElementById('prog'+cap(id)).style.display='none';document.getElementById('chip'+cap(id)).style.display='flex';fill.style.width='0%'},400);
+  }catch(e){document.getElementById('prog'+cap(id)).style.display='none';alert('Error leyendo PDF.')}
+}
+function getContent(){
+  if(mode==='analisis'){const t=document.getElementById('aTxt').value.trim()||pdfTexts['a'];if(!t){alert('Pega el texto o sube un PDF.');return null}const ctx=document.getElementById('aCtx').value.trim();return'MODO: ANÁLISIS ESTRATÉGICO\n\nCONTRATO:\n'+t+(ctx?'\n\nCONTEXTO: '+ctx:'');}
+  if(mode==='markup'){const t=document.getElementById('mTxt').value.trim()||pdfTexts['m'];if(!t){alert('Pega el texto o sube un PDF.');return null}const i=document.getElementById('mInstr').value.trim();return'MODO: MARKUP\n'+(i?'INSTRUCCIONES: '+i+'\n':'')+'\nCONTRATO:\n'+t;}
+  if(mode==='redline'){const t=document.getElementById('rTxt').value.trim()||pdfTexts['r'];if(!t){alert('Pega el texto o sube un PDF.');return null}const i=document.getElementById('rInstr').value.trim();return'MODO: REDLINE\n'+(i?'INSTRUCCIONES: '+i+'\n':'')+'\nCONTRATO:\n'+t;}
+  if(mode==='comparar'){const v1=document.getElementById('v1Txt').value.trim()||pdfTexts['v1'];const v2=document.getElementById('v2Txt').value.trim()||pdfTexts['v2'];if(!v1||!v2){alert('Proporciona las dos versiones.');return null}const ctx=document.getElementById('cCtx').value.trim();return'MODO: COMPARATIVA\n'+(ctx?'CONTEXTO: '+ctx+'\n':'')+'\nV1:\n'+v1+'\n\n---\n\nV2:\n'+v2;}
+}
+const MSGS={analisis:['Identificando partes y vigencia','Revisando condiciones económicas','Analizando cláusulas de terminación','Evaluando garantías y depósito','Detectando desequilibrios','Revisando causas de rescisión','Elaborando puntos de negociación','Redactando dictamen'],markup:['Leyendo el contrato','Identificando cláusulas de riesgo','Insertando comentarios jurídicos','Revisando lenguaje desfavorable','Finalizando markup'],redline:['Leyendo el contrato','Identificando cláusulas a modificar','Elaborando propuestas','Generando texto alternativo','Finalizando redline'],comparar:['Leyendo versión 1','Leyendo versión 2','Identificando cambios','Evaluando impacto','Detectando pendientes','Elaborando dictamen']};
+const SYS_BASE='Eres un especialista senior en derecho civil y litigio con 20 años de experiencia en contratos de arrendamiento comercial en México, adscrito al área jurídico-corporativa de un holding empresarial. Tu cliente es SIEMPRE el arrendatario. Actúas con rigor jurídico formal. Citas artículos del Código Civil para la Ciudad de México (CCDMX) y del Código Civil Federal (CCF) cuando sea relevante. Detectas lenguaje leonino, cláusulas desequilibradas, lagunas que favorecen al arrendador y riesgos procesales. Eres directo, técnico y estratégico.';
+const SYS={
+  analisis:SYS_BASE+'\n\nResponde ÚNICAMENTE en JSON válido sin markdown:\n{"puntaje":<1-10>,"semaforo":"<VERDE|AMARILLO|ROJO>","veredicto":"<2-3 oraciones>","etiquetas":["<3-5 etiquetas>"],"clausulas":[{"titulo":"","riesgo":"<ALTO|MEDIO|BAJO|OK>","hallazgo":"<análisis jurídico con fundamento legal>","alerta":"<null o alerta crítica>","recomendacion":"<acción concreta con lenguaje contractual sugerido>"}],"negociacion":[{"punto":"","problema":"","propuesta":"<texto alternativo que debe exigirse>"}],"resumen_estrategico":"<4-6 oraciones: dictamen, jerarquía de riesgos, qué resolver antes de firmar>"}\nRevisa obligatoriamente: partes, dirección/descripción inmueble, renta y moneda, vigencia exacta, plazo de pago, CLABE, incremento anual (INPC vs %), depósito y condiciones de devolución, aviso renovación/terminación, penalidades por terminación anticipada, causas de rescisión, gastos de salida, garantías adicionales, superficie m², capacidad personal, si está amueblada.',
+  markup:SYS_BASE+'\n\nDevuelve el contrato con comentarios jurídicos formales [COM: comentario] insertados inline, inmediatamente después del texto que los origina. Señala: cláusulas leoninas, lenguaje ambiguo, lagunas, riesgos procesales, artículos CCDMX/CCF aplicables.\n\nResponde ÚNICAMENTE en JSON válido sin markdown:\n{"resumen":{"total_comentarios":<n>,"alto_riesgo":<n>,"medio_riesgo":<n>,"bajo_riesgo":<n>,"veredicto":"<2 oraciones>"},"contrato_marcado":"<texto completo con [COM: ...] insertados. Usa \\n para saltos de línea>"}',
+  redline:SYS_BASE+'\n\nGenera un redline jurídico formal. Para cada fragmento a modificar: «ELIMINAR: [texto original]» seguido de «PROPONER: [texto alternativo]». El texto sin cambios se mantiene tal cual. Lenguaje formal apto para enviar al abogado del arrendador.\n\nResponde ÚNICAMENTE en JSON válido sin markdown:\n{"resumen":{"total_cambios":<n>,"cambios_criticos":<n>,"veredicto":"<2 oraciones>"},"redline":"<texto con marcas ELIMINAR/PROPONER. Usa \\n para saltos de línea>"}',
+  comparar:SYS_BASE+'\n\nCompara V1 y V2 desde la perspectiva del arrendatario. Evalúa si cada cambio mejora, empeora o es neutral. Identifica pendientes sin resolver.\n\nResponde ÚNICAMENTE en JSON válido sin markdown:\n{"puntaje_v1":<1-10>,"puntaje_v2":<1-10>,"semaforo_v2":"<VERDE|AMARILLO|ROJO>","veredicto":"<2-3 oraciones>","cambios":[{"clausula":"","cambio":"","impacto":"<MEJORA|EMPEORA|NEUTRAL>","detalle":"<análisis jurídico>"}],"pendientes":["<punto sin resolver>"],"recomendacion_final":"<3-4 oraciones>"}'
+};
+async function ejecutar(){
+  const content=getContent();if(!content)return;
+  const btn=document.getElementById('btnRun');btn.disabled=true;
+  document.getElementById('inputSec').style.display='none';
+  document.getElementById('loadSec').classList.add('on');
+  const msgs=MSGS[mode];let mi=0;
+  const lbl=document.getElementById('loadMsg');
+  const iv=setInterval(()=>{mi=(mi+1)%msgs.length;lbl.innerHTML=msgs[mi]+'<span class="dots"><span>.</span><span>.</span><span>.</span></span>'},1900);
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:4096,system:SYS[mode],messages:[{role:'user',content}]})});
+    const raw=await resp.json();
+    clearInterval(iv);document.getElementById('loadSec').classList.remove('on');
+    let txt=(raw.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
+    txt=txt.replace(/```json|```/g,'').trim();
+    let data;try{data=JSON.parse(txt)}catch(e){data={_raw:txt}}
+    lastData=data;renderResult(data);
+  }catch(err){
+    clearInterval(iv);document.getElementById('loadSec').classList.remove('on');
+    document.getElementById('inputSec').style.display='block';btn.disabled=false;
+    alert('Error de conexión: '+err.message);
+  }
+}
+function semC(s){return s==='VERDE'?'#4aab74':s==='ROJO'?'#d95c5c':'#d4922a'}
+function rS(r){if(r==='ALTO')return{bg:'var(--redbg)',bd:'rgba(217,92,92,.25)',ico:'⚠',c:'var(--red)',tc:'t-r'};if(r==='MEDIO')return{bg:'var(--ambbg)',bd:'rgba(212,146,42,.25)',ico:'◆',c:'var(--amb)',tc:'t-a'};if(r==='BAJO')return{bg:'var(--blubg)',bd:'rgba(91,142,240,.25)',ico:'●',c:'var(--blu)',tc:'t-b'};return{bg:'var(--grnbg)',bd:'rgba(74,171,116,.25)',ico:'✓',c:'var(--grn)',tc:'t-g'}}
+function tC(t){const tl=(t||'').toLowerCase();if(tl.includes('riesgo')||tl.includes('crítico'))return 't-r';if(tl.includes('negoc')||tl.includes('revis'))return 't-a';if(tl.includes('ok'))return 't-g';return 't-o'}
+function impB(i){return i==='MEJORA'?'t-g':i==='EMPEORA'?'t-r':'t-a'}
+function renderResult(d){const res=document.getElementById('resSec');res.innerHTML='';if(mode==='analisis')rAnalisis(d,res);else if(mode==='markup')rMarkup(d,res);else if(mode==='redline')rRedline(d,res);else rCompar(d,res);res.classList.add('on')}
+function rAnalisis(d,res){
+  const cl=semC(d.semaforo);
+  let h='<div class="score-bar"><div class="score-ring" style="border-color:'+cl+';color:'+cl+'"><span class="sn">'+(d.puntaje||'?')+'</span><span class="sl">/10</span></div><div class="score-meta" style="flex:1;min-width:160px"><h2>Semáforo: '+(d.semaforo||'—')+'</h2><p>'+(d.veredicto||'')+'</p><div class="tags">'+(d.etiquetas||[]).map(t=>'<span class="tag '+tC(t)+'">'+t+'</span>').join('')+'</div></div></div>';
+  h+='<div class="clauses">'+(d.clausulas||[]).map((c,i)=>{const rs=rS(c.riesgo);return'<div class="clause"><div class="clause-hd" onclick="togC('+i+')"><div class="clause-ico" style="background:'+rs.bg+';border:.5px solid '+rs.bd+';color:'+rs.c+'">'+rs.ico+'</div><div class="clause-t">'+c.titulo+'</div><span class="tag '+rs.tc+'" style="margin-right:4px">'+c.riesgo+'</span><span class="chev" id="chev-'+i+'">▼</span></div><div class="clause-bd" id="bd-'+i+'"><div style="margin-bottom:5px"><strong>Hallazgo:</strong> '+(c.hallazgo||'—')+'</div>'+(c.alerta?'<div class="box box-r">⚠ '+c.alerta+'</div>':'')+(c.recomendacion?'<div class="box box-o">→ '+c.recomendacion+'</div>':'')+'</div></div>'}).join('')+'</div>';
+  h+='<div class="negoc-sec"><h3>Puntos de negociación</h3>'+(d.negociacion||[]).map((n,i)=>'<div class="negoc-item"><div class="negoc-n">'+(i+1)+'</div><div class="negoc-body"><strong>'+n.punto+'</strong><p>'+(n.problema||'')+'</p>'+(n.propuesta?'<div class="prop">→ "'+n.propuesta+'"</div>':'')+'</div></div>').join('')+'</div>';
+  h+='<div class="resumen-sec"><h3>Dictamen estratégico</h3><p>'+(d.resumen_estrategico||'')+'</p></div>';
+  h+='<div class="action-bar"><button class="btn-sec" onclick="reset()">← Nueva revisión</button><button class="btn-copy" id="btnCopy" onclick="copiar()">Copiar dictamen completo</button></div>';
+  res.innerHTML=h;
+}
+function rMarkup(d,res){
+  const s=d.resumen||{};
+  const txt=(d.contrato_marcado||d._raw||'Sin resultado').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>').replace(/\[COM:(.*?)\]/g,'<span class="lev-comment">[COM:$1]</span>');
+  res.innerHTML='<div class="sum-bar"><span class="sum-chip t-r">'+(s.alto_riesgo||0)+' alto riesgo</span><span class="sum-chip t-a">'+(s.medio_riesgo||0)+' medio</span><span class="sum-chip t-g">'+(s.bajo_riesgo||0)+' bajo</span><span class="sum-chip t-o">'+(s.total_comentarios||'—')+' comentarios</span></div>'+(s.veredicto?'<div class="resumen-sec" style="margin-bottom:1rem"><p>'+s.veredicto+'</p></div>':'')+'<div class="lbl" style="margin-bottom:6px">Contrato con comentarios [COM: ...] en dorado</div><div class="doc-out">'+txt+'</div><div class="action-bar"><button class="btn-sec" onclick="reset()">← Nueva revisión</button><button class="btn-copy" id="btnCopy" onclick="copiar()">Copiar texto marcado</button></div>';
+}
+function rRedline(d,res){
+  const s=d.resumen||{};
+  const raw=(d.redline||d._raw||'Sin resultado').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const html=raw.replace(/\n/g,'<br>').replace(/ELIMINAR:\s*(.*?)(?=PROPONER:|<br>PROPONER:|$)/gs,(_,t)=>'<span class="strike">ELIMINAR: '+t+'</span>').replace(/PROPONER:\s*(.*?)(?=ELIMINAR:|<br>ELIMINAR:|$)/gs,(_,t)=>'<span class="ins">PROPONER: '+t+'</span>');
+  res.innerHTML='<div class="sum-bar"><span class="sum-chip t-r">'+(s.cambios_criticos||0)+' críticos</span><span class="sum-chip t-o">'+(s.total_cambios||'—')+' cambios totales</span></div>'+(s.veredicto?'<div class="resumen-sec" style="margin-bottom:1rem"><p>'+s.veredicto+'</p></div>':'')+'<div class="lbl" style="margin-bottom:6px">Redline — <span style="color:var(--red)">tachado = eliminar</span> · <span style="color:var(--grn)">verde = propuesta</span></div><div class="doc-out">'+html+'</div><div class="action-bar"><button class="btn-sec" onclick="reset()">← Nueva revisión</button><button class="btn-copy" id="btnCopy" onclick="copiar()">Copiar redline</button></div>';
+}
+function rCompar(d,res){
+  const c2=semC(d.semaforo_v2||'AMARILLO');
+  let h='<div class="comp-grid"><div class="comp-col"><div class="comp-col-hdr"><div class="cdot" style="background:#7e7d7a"></div>V1 — Original · '+(d.puntaje_v1||'—')+'/10</div><div class="comp-items"><p style="font-size:12px;color:var(--tx2)">Contrato base del arrendador.</p></div></div><div class="comp-col"><div class="comp-col-hdr"><div class="cdot" style="background:'+c2+'"></div>V2 — Revisada · '+(d.puntaje_v2||'—')+'/10 · '+(d.semaforo_v2||'—')+'</div><div class="comp-items"><p style="font-size:12px;color:var(--tx2)">'+(d.veredicto||'')+'</p></div></div></div>';
+  h+='<div class="comp-delta"><h3>Cambios detectados</h3>'+(d.cambios||[]).map(c=>'<div class="delta-item"><div class="delta-ico">'+(c.impacto==='MEJORA'?'↑':c.impacto==='EMPEORA'?'↓':'→')+'</div><div class="delta-body"><strong>'+c.clausula+'</strong> <span class="tag '+impB(c.impacto)+'" style="vertical-align:middle;font-size:9px">'+c.impacto+'</span><br><span style="color:var(--tx)">'+(c.cambio||'')+'</span><br><span style="font-size:11px">'+(c.detalle||'')+'</span></div></div>').join('')+'</div>';
+  if(d.pendientes&&d.pendientes.length)h+='<div class="resumen-sec"><h3>Pendientes sin resolver</h3><ul style="padding-left:1.25rem;color:var(--tx2);font-size:12px;line-height:2">'+d.pendientes.map(p=>'<li>'+p+'</li>').join('')+'</ul></div>';
+  h+='<div class="resumen-sec"><h3>Dictamen estratégico</h3><p>'+(d.recomendacion_final||'')+'</p></div>';
+  h+='<div class="action-bar"><button class="btn-sec" onclick="reset()">← Nueva revisión</button><button class="btn-copy" id="btnCopy" onclick="copiar()">Copiar comparativa</button></div>';
+  res.innerHTML=h;
+}
+function togC(i){const bd=document.getElementById('bd-'+i),ch=document.getElementById('chev-'+i);const o=bd.classList.toggle('on');ch.style.transform=o?'rotate(180deg)':''}
+function reset(){document.getElementById('resSec').classList.remove('on');document.getElementById('resSec').innerHTML='';document.getElementById('inputSec').style.display='block';document.getElementById('btnRun').disabled=false;Object.keys(pdfTexts).forEach(k=>pdfTexts[k]='')}
+function copiar(){
+  if(!lastData)return;
+  let txt='LEGAL DESK · ARRENDAMIENTOS\nRevisión Jurídica Estratégica · Pro Arrendatario\n'+new Date().toLocaleDateString('es-MX',{year:'numeric',month:'long',day:'numeric'})+'\n\n';
+  if(mode==='analisis'){const d=lastData;txt+='SEMÁFORO: '+(d.semaforo||'—')+' | PUNTUACIÓN: '+(d.puntaje||'—')+'/10\n'+(d.veredicto||'')+'\n\n=== ANÁLISIS POR CLÁUSULA ===\n';(d.clausulas||[]).forEach(c=>{txt+='\n['+c.riesgo+'] '+c.titulo+'\nHallazgo: '+(c.hallazgo||'—')+'\n';if(c.alerta)txt+='⚠ ALERTA: '+c.alerta+'\n';if(c.recomendacion)txt+='→ RECOMENDACIÓN: '+c.recomendacion+'\n'});txt+='\n=== PUNTOS DE NEGOCIACIÓN ===\n';(d.negociacion||[]).forEach((n,i)=>{txt+='\n'+(i+1)+'. '+n.punto+'\n'+n.problema+'\nPropuesta: '+n.propuesta+'\n'});txt+='\n=== DICTAMEN ESTRATÉGICO ===\n'+(d.resumen_estrategico||'');}
+  else if(mode==='markup')txt+='MARKUP:\n\n'+(lastData.contrato_marcado||lastData._raw||'');
+  else if(mode==='redline')txt+='REDLINE:\n\n'+(lastData.redline||lastData._raw||'');
+  else{const d=lastData;txt+='V1: '+(d.puntaje_v1||'—')+'/10 | V2: '+(d.puntaje_v2||'—')+'/10 | '+(d.semaforo_v2||'—')+'\n'+(d.veredicto||'')+'\n\n=== CAMBIOS ===\n';(d.cambios||[]).forEach(c=>{txt+='\n['+c.impacto+'] '+c.clausula+'\n'+(c.cambio||'')+'\n'+(c.detalle||'')+'\n'});txt+='\n=== PENDIENTES ===\n'+(d.pendientes||[]).join('\n')+'\n\n=== DICTAMEN ===\n'+(d.recomendacion_final||'');}
+  navigator.clipboard.writeText(txt).then(()=>{const b=document.getElementById('btnCopy');if(!b)return;b.textContent='✓ Copiado';setTimeout(()=>b.textContent='Copiar dictamen completo',2200)});
+}
+</script>
+</body>
+</html>
